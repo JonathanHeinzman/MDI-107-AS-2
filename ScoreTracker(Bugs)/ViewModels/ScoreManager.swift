@@ -32,7 +32,7 @@ class ScoreManager:ObservableObject{
         onChange?()
     }
 
-    // Error: Runtime crash: remove the ! at the end of line 37
+    
     func topStudent() -> StudentModel? {
 
         return students.max(by: { $0.average < $1.average })
