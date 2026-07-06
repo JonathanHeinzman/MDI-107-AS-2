@@ -69,8 +69,8 @@ struct StudentRowView: View {
                     .font(.title2)
                     .fontWeight(.bold)
                 
-          
-                    .foregroundColor(student.isPasing ? .green : .red)
+                    // ERROR: Compile Time: (Passing had 1 "s")
+                    .foregroundColor(student.isPassing ? .green : .red)
             }
         }
         .padding(.vertical, 4)
@@ -101,7 +101,8 @@ struct AddStudentView: View {
                         let scores = scoreInput
                             .split(separator: ",")
                             .compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
-                        let student = Student(name: name, scores: scores)
+                        // ERROR: Compile Time: (it was student instead of StudentModel)
+                        let student = StudentModel(name: name, scores: scores)
                         manager.addStudent(student)
                         dismiss()
                     }
@@ -112,4 +113,9 @@ struct AddStudentView: View {
             }
         }
     }
+}
+
+
+#Preview {
+    ContentView()
 }

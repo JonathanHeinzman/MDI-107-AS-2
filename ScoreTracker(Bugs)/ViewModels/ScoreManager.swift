@@ -18,8 +18,8 @@ class ScoreManager:ObservableObject{
 
     
     var owner: ScoreManager?
-
-    private(set) var students: [StudentModel] = []
+    // Error: Logic Error should be @Published
+    @Published private(set) var students: [StudentModel] = []
 
     func addStudent(_ student: StudentModel) {
         students.append(student)
@@ -32,9 +32,10 @@ class ScoreManager:ObservableObject{
         onChange?()
     }
 
-    func topStudent() -> StudentModel {
-       
-        return students.max(by: { $0.average < $1.average })!
+    // Error: Runtime crash: remove the ! at the end of line 37
+    func topStudent() -> StudentModel? {
+
+        return students.max(by: { $0.average < $1.average })
     }
 
     func loadSampleData() {
